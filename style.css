@@ -1,0 +1,1135 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap');
+
+:root {
+    --red: #ff4655;
+    --red-dark: #a7192b;
+    --background: #0e0e12;
+    --panel: #18181f;
+    --panel-light: #22222b;
+    --text: #f5f5f5;
+    --muted: #898991;
+    --border: #34343d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family: 'Rajdhani', Arial, sans-serif;
+    transition: background .3s, color .3s;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+}
+
+/* POZADÍ */
+
+.background-lines {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            116deg,
+            transparent 0%,
+            transparent 42%,
+            rgba(255,70,85,.07) 42.2%,
+            transparent 42.8%
+        ),
+        linear-gradient(
+            116deg,
+            transparent 0%,
+            transparent 66%,
+            rgba(255,70,85,.045) 66.2%,
+            transparent 66.8%
+        ),
+        radial-gradient(
+            ellipse at 50% 30%,
+            rgba(120,25,42,.16),
+            transparent 65%
+        );
+
+    opacity: .9;
+}
+
+/* HORNÍ MENU */
+
+.topbar {
+    height: 66px;
+    padding: 0 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(15,15,19,.95);
+    border-bottom: 1px solid #33333b;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font: 600 15px 'Oswald', sans-serif;
+    letter-spacing: 2px;
+}
+
+.logo b {
+    color: var(--red);
+}
+
+.logo-mark {
+    color: var(--red);
+    font: 700 31px 'Oswald', sans-serif;
+    transform: skew(-12deg);
+}
+
+.top-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.top-button {
+    background: transparent;
+    border: 1px solid #44444e;
+    color: #b8b8c0;
+
+    padding: 8px 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    transition: .2s;
+}
+
+.top-button:hover {
+    color: white;
+    border-color: var(--red);
+}
+
+/* HLAVNÍ OBSAH */
+
+.container {
+    width: min(1200px, 92%);
+    margin: auto;
+}
+
+.heading {
+    text-align: center;
+    padding: 47px 10px 35px;
+}
+
+.small-heading,
+.section-label {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.heading h1 {
+    margin: 8px 0;
+
+    font: 700 clamp(38px, 7vw, 66px) 'Oswald', sans-serif;
+    letter-spacing: 4px;
+    line-height: 1.1;
+}
+
+.heading h1 span {
+    color: var(--red);
+}
+
+.description {
+    color: #a5a5ae;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.market-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 15px;
+    padding: 7px 13px;
+
+    border: 1px solid rgba(255,70,85,.35);
+    background: rgba(255,70,85,.06);
+
+    color: #ff8290;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 10px var(--red);
+}
+
+/* SEKCE KARET */
+
+.market-section {
+    padding: 24px 25px 28px;
+
+    background: rgba(22,22,28,.84);
+    border: 1px solid #34343c;
+
+    box-shadow: 0 15px 50px rgba(0,0,0,.2);
+}
+
+.section-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 24px;
+}
+
+.section-top h2,
+.panel-title h2 {
+    margin: 3px 0;
+    font: 500 21px 'Oswald', sans-serif;
+    letter-spacing: 1px;
+}
+
+.section-label {
+    margin: 0;
+    font-size: 9px;
+}
+
+.cards-progress {
+    color: #a7a7b0;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.cards-progress span {
+    color: var(--red);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* ROZLOŽENÍ ŠESTI KARET */
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* ZÁKLADNÍ KARTA */
+
+.market-card {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 0.72;
+
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    perspective: 1000px;
+    transition: transform .2s, filter .2s;
+}
+
+.market-card:hover:not(.revealed):not(:disabled) {
+    transform: translateY(-9px);
+    filter: brightness(1.25);
+}
+
+.card-inner {
+    position: absolute;
+    inset: 0;
+
+    transform-style: preserve-3d;
+    transition: transform .85s cubic-bezier(.2,.7,.2,1);
+}
+
+.market-card.revealed .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    overflow: hidden;
+}
+
+/* PŘEDNÍ STRANA KARTY */
+
+.card-front {
+    border: 1px solid rgba(255,255,255,.28);
+
+    background:
+        linear-gradient(
+            140deg,
+            rgba(255,255,255,.12),
+            transparent 40%
+        ),
+        repeating-linear-gradient(
+            135deg,
+            transparent,
+            transparent 12px,
+            rgba(255,255,255,.035) 13px,
+            transparent 15px
+        ),
+        #202028;
+}
+
+.card-front::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+
+    border: 1px solid rgba(255,255,255,.22);
+    pointer-events: none;
+}
+
+.card-front::after {
+    content: '';
+    position: absolute;
+
+    width: 140%;
+    height: 50px;
+
+    background: rgba(255,255,255,.07);
+    transform: rotate(-45deg);
+}
+
+/* BAREVNÉ ÚROVNĚ KARET */
+
+.tier-blue .card-front {
+    background-color: #18374d;
+    box-shadow: inset 0 0 40px rgba(54,158,224,.22);
+}
+
+.tier-green .card-front {
+    background-color: #1b433c;
+    box-shadow: inset 0 0 40px rgba(65,205,151,.2);
+}
+
+.tier-purple .card-front {
+    background-color: #422b55;
+    box-shadow: inset 0 0 40px rgba(176,100,235,.22);
+}
+
+.tier-gold .card-front {
+    background-color: #574222;
+    box-shadow: inset 0 0 40px rgba(255,197,76,.22);
+}
+
+.card-corner {
+    position: absolute;
+    top: 14px;
+    left: 13px;
+    z-index: 1;
+
+    color: rgba(255,255,255,.75);
+    font: 500 11px 'Oswald', sans-serif;
+    letter-spacing: 2px;
+}
+
+.card-symbol {
+    position: relative;
+    z-index: 1;
+
+    color: rgba(255,255,255,.9);
+    font-size: 60px;
+
+    text-shadow: 0 0 25px rgba(255,255,255,.35);
+}
+
+.card-title {
+    position: relative;
+    z-index: 1;
+
+    margin-top: 14px;
+
+    font: 600 15px 'Oswald', sans-serif;
+    letter-spacing: 3px;
+}
+
+.card-bottom {
+    position: absolute;
+    bottom: 17px;
+    z-index: 1;
+
+    color: rgba(255,255,255,.65);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+/* ZADNÍ STRANA KARTY */
+
+.card-back {
+    transform: rotateY(180deg);
+
+    padding: 12px;
+
+    border: 1px solid rgba(255,255,255,.5);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.16),
+            transparent 65%
+        ),
+        #24242d;
+}
+
+.tier-blue .card-back {
+    background-color: #174b68;
+}
+
+.tier-green .card-back {
+    background-color: #1b5949;
+}
+
+.tier-purple .card-back {
+    background-color: #56366e;
+}
+
+.tier-gold .card-back {
+    background-color: #735321;
+}
+
+.card-back::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(255,255,255,.4);
+}
+
+.winner-star {
+    color: white;
+    font-size: 37px;
+    text-shadow: 0 0 20px white;
+}
+
+.card-winner {
+    position: relative;
+    z-index: 1;
+
+    margin: 12px 0;
+    padding: 0 3px;
+
+    font: 600 clamp(11px, 1.3vw, 16px) 'Oswald', sans-serif;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.card-rarity {
+    color: rgba(255,255,255,.8);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.market-card.revealed {
+    cursor: default;
+}
+
+/* LOSOVÁNÍ */
+
+.draw-area {
+    text-align: center;
+    padding-top: 30px;
+}
+
+.draw-area p {
+    color: #8f8f99;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.draw-button {
+    min-width: 260px;
+
+    padding: 15px 25px;
+    margin-top: 8px;
+
+    background: var(--red);
+    border: 1px solid #ff7b86;
+
+    color: white;
+
+    font: 600 14px 'Oswald', sans-serif;
+    letter-spacing: 2px;
+
+    box-shadow: 0 5px 25px rgba(255,70,85,.17);
+
+    transition: .2s;
+}
+
+.draw-button:hover:not(:disabled) {
+    background: #ff6270;
+    box-shadow: 0 5px 35px rgba(255,70,85,.35);
+    transform: translateY(-2px);
+}
+
+.draw-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.draw-button span {
+    padding: 0 8px;
+}
+
+.remove-winner {
+    display: block;
+    margin: 12px auto 0;
+    padding: 7px 12px;
+
+    color: #a4a4ad;
+    background: transparent;
+    border: 1px solid #464650;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.remove-winner:hover:not(:disabled) {
+    color: white;
+    border-color: var(--red);
+}
+
+.remove-winner:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+/* VÝSLEDEK */
+
+.winner-panel {
+    margin: 24px 0;
+
+    padding: 22px 15px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,70,85,.09),
+            transparent
+        );
+    border-top: 1px solid rgba(255,70,85,.25);
+    border-bottom: 1px solid rgba(255,70,85,.25);
+}
+
+.winner-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    color: #ff6a78;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.red-line {
+    width: 45px;
+    height: 1px;
+    background: var(--red);
+}
+
+.winner-name {
+    margin: 10px 0;
+
+    font: 600 clamp(27px, 5vw, 42px) 'Oswald', sans-serif;
+    letter-spacing: 2px;
+    color: white;
+
+    overflow-wrap: anywhere;
+}
+
+.winner-subtitle {
+    margin: 0;
+    color: #858590;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* SPRÁVA STUDENTŮ A HISTORIE */
+
+.management {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.management-panel {
+    padding: 22px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+
+    min-width: 0;
+}
+
+.panel-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.counter {
+    display: grid;
+    place-items: center;
+
+    min-width: 30px;
+    height: 30px;
+
+    border: 1px solid rgba(255,70,85,.4);
+    color: var(--red);
+
+    font-weight: 700;
+}
+
+/* PŘIDÁNÍ STUDENTA */
+
+.student-form {
+    display: flex;
+    gap: 7px;
+    margin: 16px 0;
+}
+
+.student-form input,
+.bulk-section textarea {
+    min-width: 0;
+    color: white;
+
+    background: #111116;
+    border: 1px solid #41414a;
+
+    padding: 11px;
+    font-size: 12px;
+}
+
+.student-form input {
+    flex: 1;
+}
+
+.student-form input::placeholder,
+.bulk-section textarea::placeholder {
+    color: #777781;
+}
+
+.student-form button {
+    width: 42px;
+
+    color: white;
+    background: var(--red);
+    border: 0;
+
+    font-size: 23px;
+}
+
+/* SEZNAM STUDENTŮ */
+
+.student-list-container {
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.student-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.student-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    padding: 9px 10px;
+    margin-bottom: 5px;
+
+    background: var(--panel-light);
+    border-left: 2px solid var(--red);
+
+    font-size: 12px;
+}
+
+.remove-student {
+    border: 0;
+    color: #a2a2ad;
+    background: transparent;
+
+    font-size: 17px;
+}
+
+.remove-student:hover {
+    color: var(--red);
+}
+
+.empty-message {
+    color: #898991 !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 12px 0 !important;
+    font-size: 11px !important;
+}
+
+/* HROMADNÉ VLOŽENÍ */
+
+.bulk-section {
+    margin-top: 19px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.bulk-section label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #aaaab3;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.bulk-section textarea {
+    display: block;
+    width: 100%;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* TLAČÍTKA */
+
+.small-button {
+    width: 100%;
+    padding: 10px;
+
+    background: #25252e;
+    border: 1px solid #45454f;
+
+    color: #d3d3da;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    transition: .2s;
+}
+
+.small-button:hover {
+    color: white;
+    border-color: var(--red);
+}
+
+.danger:hover {
+    background: rgba(255,70,85,.12);
+    border-color: var(--red);
+}
+
+.panel-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 9px;
+}
+
+/* HISTORIE */
+
+.history-list {
+    min-height: 170px;
+    max-height: 310px;
+
+    overflow-y: auto;
+
+    padding: 0;
+    margin: 15px 0;
+
+    list-style: none;
+}
+
+.history-list li:not(.empty-message) {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 10px 8px;
+    margin-bottom: 5px;
+
+    background: var(--panel-light);
+    border-left: 2px solid var(--red);
+
+    font-size: 11px;
+}
+
+.history-time {
+    color: #898991;
+    font-size: 9px;
+}
+
+/* NASTAVENÍ */
+
+.settings-panel {
+    margin-top: 18px;
+    padding: 18px 22px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.settings-row label {
+    color: #b5b5bf;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.settings-row select {
+    padding: 8px 12px;
+
+    color: white;
+    background: #111116;
+    border: 1px solid #45454f;
+}
+
+.sound-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.sound-label input {
+    accent-color: var(--red);
+}
+
+/* PATIČKA */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 20px 0;
+    margin-top: 10px;
+
+    color: #777781;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.footer p span {
+    color: var(--red);
+}
+
+.footer button {
+    color: #8d8d97;
+    background: transparent;
+    border: 0;
+
+    font-size: 9px;
+    text-decoration: underline;
+}
+
+.footer button:hover {
+    color: var(--red);
+}
+
+/* OZNÁMENÍ */
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    z-index: 10;
+
+    transform: translate(-50%, 20px);
+
+    padding: 12px 20px;
+
+    color: white;
+    background: #22222c;
+    border-left: 3px solid var(--red);
+
+    font-size: 12px;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ANIMACE LOSOVÁNÍ */
+
+.market-section.drawing .market-card:not(.revealed) {
+    animation: cardGlow .5s ease-in-out infinite alternate;
+}
+
+.market-card.revealing {
+    z-index: 3;
+    animation: cardReveal .8s ease;
+}
+
+@keyframes cardGlow {
+    from {
+        filter: brightness(1);
+    }
+
+    to {
+        filter: brightness(1.7);
+    }
+}
+
+@keyframes cardReveal {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.winner-name.changed {
+    animation: winnerPop .65s ease;
+}
+
+@keyframes winnerPop {
+    0% {
+        opacity: 0;
+        transform: translateY(15px) scale(.9);
+        filter: blur(5px);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.05);
+        filter: blur(0);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* SVĚTLÝ REŽIM */
+
+body.light {
+    --background: #e8e8ec;
+    --panel: #f7f7f9;
+    --panel-light: #e9e9ee;
+    --text: #202027;
+    --border: #c9c9d0;
+}
+
+body.light .topbar,
+body.light .market-section {
+    background: rgba(255,255,255,.95);
+}
+
+body.light .heading h1,
+body.light .winner-name {
+    color: #24242a;
+}
+
+body.light .description,
+body.light .student-list li,
+body.light .history-list li:not(.empty-message) {
+    color: #292932;
+}
+
+body.light .management-panel,
+body.light .settings-panel {
+    background: #f8f8fa;
+}
+
+body.light .student-form input,
+body.light .bulk-section textarea,
+body.light .settings-row select {
+    color: #24242a;
+    background: white;
+    border-color: #b9b9c3;
+}
+
+body.light .section-top h2,
+body.light .panel-title h2 {
+    color: #22222a;
+}
+
+/* MOBIL */
+
+@media (max-width: 850px) {
+
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+    }
+
+    .market-card {
+        max-width: 180px;
+        justify-self: center;
+    }
+
+    .management {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .topbar {
+        padding: 0 4%;
+        height: 58px;
+    }
+
+    .logo {
+        font-size: 11px;
+        gap: 6px;
+    }
+
+    .logo-mark {
+        font-size: 25px;
+    }
+
+    .top-actions {
+        gap: 4px;
+    }
+
+    .top-button {
+        font-size: 8px;
+        padding: 7px;
+    }
+
+    .heading {
+        padding: 35px 5px 25px;
+    }
+
+    .heading h1 {
+        letter-spacing: 2px;
+    }
+
+    .market-section {
+        padding: 16px 10px 20px;
+    }
+
+    .section-top h2 {
+        font-size: 17px;
+    }
+
+    .cards-grid {
+        gap: 9px;
+    }
+
+    .card-symbol {
+        font-size: 37px;
+    }
+
+    .card-title {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .card-bottom {
+        font-size: 6px;
+    }
+
+    .card-corner {
+        font-size: 9px;
+        top: 10px;
+        left: 9px;
+    }
+
+    .card-winner {
+        font-size: 11px;
+    }
+
+    .draw-button {
+        min-width: 0;
+        width: 95%;
+        font-size: 11px;
+    }
+
+    .management-panel {
+        padding: 16px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .settings-row {
+        gap: 12px;
+    }
+}
+
+/* OMEZENÍ ANIMACÍ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

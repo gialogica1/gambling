@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDENT NIGHT MARKET</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-lines"></div>
+
+    <header class="topbar">
+        <div class="logo">
+            <span class="logo-mark">V</span>
+            <span>STUDENT <b>NIGHT MARKET</b></span>
+        </div>
+
+        <div class="top-actions">
+            <button id="themeBtn" class="top-button" type="button">
+                ☼ REŽIM
+            </button>
+
+            <button id="fullscreenBtn" class="top-button" type="button">
+                ⛶ CELÁ OBRAZOVKA
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="heading">
+            <p class="small-heading">WEBOVÉ TECHNOLOGIE / STUDENT DRAW</p>
+
+            <h1>NIGHT<span>.</span>MARKET</h1>
+
+            <p class="description">
+                YOUR DESTINY IS WAITING.
+                <br>
+                Odhalte karty a zjistěte, kdo dnes půjde k tabuli.
+            </p>
+
+            <div class="market-status">
+                <span class="status-dot"></span>
+                MARKET IS OPEN
+            </div>
+        </section>
+
+        <!-- KARTY -->
+
+        <section class="market-section">
+
+            <div class="section-top">
+                <div>
+                    <p class="section-label">YOUR SPECIAL OFFERS</p>
+                    <h2>Vyberte svou kartu</h2>
+                </div>
+
+                <div class="cards-progress">
+                    <span id="openedCount">0</span> / 6 REVEALED
+                </div>
+            </div>
+
+            <div class="cards-grid">
+
+                <!-- KARTA 1 -->
+                <button class="market-card tier-blue" data-card="0" type="button">
+                    <div class="card-inner">
+
+                        <div class="card-front">
+                            <div class="card-corner">01</div>
+                            <div class="card-symbol">✦</div>
+                            <div class="card-title">SELECT</div>
+                            <div class="card-bottom">REVEAL YOUR FATE</div>
+                        </div>
+
+                        <div class="card-back">
+                            <div class="card-corner">01</div>
+                            <div class="winner-star">✧</div>
+                            <div class="card-winner"></div>
+                            <div class="card-rarity">SELECT</div>
+                        </div>
+
+                    </div>
+                </button>
+
+                <!-- KARTA 2 -->
+                <button class="market-card tier-green" data-card="1" type="button">
+                    <div class="card-inner">
+
+                        <div class="card-front">
+                            <div class="card-corner">02</div>
+                            <div class="card-symbol">◇</div>
+                            <div class="card-title">DELUXE</div>
+                            <div class="card-bottom">REVEAL YOUR FATE</div>
+                        </div>
+
+                        <div class="card-back">
+                            <div class="card-corner">02</div>
+                            <div class="winner-star">✧</div>
+                            <div class="card-winner"></div>
+                            <div class="card-rarity">DELUXE</div>
+                        </div>
+
+                    </div>
+                </button>
+
+                <!-- KARTA 3 -->
+                <button class="market-card tier-purple" data-card="2" type="button">
+                    <div class="card-inner">
+
+                        <div class="card-front">
+                            <div class="card-corner">03</div>
+                            <div class="card-symbol">✧</div>
+                            <div class="card-title">PREMIUM</div>
+                            <div class="card-bottom">REVEAL YOUR FATE</div>
+                        </div>
+
+                        <div class="card-back">
+                            <div class="card-corner">03</div>
+                            <div class="winner-star">✧</div>
+                            <div class="card-winner"></div>
+                            <div class="card-rarity">PREMIUM</div>
+                        </div>
+
+                    </div>
+                </button>
+
+                <!-- KARTA 4 -->
+                <button class="market-card tier-green" data-card="3" type="button">
+                    <div class="card-inner">
+
+                        <div class="card-front">
+                            <div class="card-corner">04</div>
+                            <div class="card-symbol">◇</div>
+                            <div class="card-title">DELUXE</div>
+                            <div class="card-bottom">REVEAL YOUR FATE</div>
+                        </div>
+
+                        <div class="card-back">
+                            <div class="card-corner">04</div>
+                            <div class="winner-star">✧</div>
+                            <div class="card-winner"></div>
+                            <div class="card-rarity">DELUXE</div>
+                        </div>
+
+                    </div>
+                </button>
+
+                <!-- KARTA 5 -->
+                <button class="market-card tier-gold" data-card="4" type="button">
+                    <div class="card-inner">
+
+                        <div class="card-front">
+                            <div class="card-corner">05</div>
+                            <div class="card-symbol">★</div>
+                            <div class="card-title">SPECIAL</div>
+                            <div class="card-bottom">REVEAL YOUR FATE</div>
+                        </div>
+
+                        <div class="card-back">
+                            <div class="card-corner">05</div>
+                            <div class="winner-star">✧</div>
+                            <div class="card-winner"></div>
+                            <div class="card-rarity">SPECIAL</div>
+                        </div>
+
+                    </div>
+                </button>
+
+                <!-- KARTA 6 -->
+                <button class="market-card tier-purple" data-card="5" type="button">
+                    <div class="card-inner">
+
+                        <div class="card-front">
+                            <div class="card-corner">06</div>
+                            <div class="card-symbol">✧</div>
+                            <div class="card-title">PREMIUM</div>
+                            <div class="card-bottom">REVEAL YOUR FATE</div>
+                        </div>
+
+                        <div class="card-back">
+                            <div class="card-corner">06</div>
+                            <div class="winner-star">✧</div>
+                            <div class="card-winner"></div>
+                            <div class="card-rarity">PREMIUM</div>
+                        </div>
+
+                    </div>
+                </button>
+
+            </div>
+
+            <div class="draw-area">
+
+                <p id="drawInfo">
+                    CLICK A CARD OR LET FATE DECIDE.
+                </p>
+
+                <button id="drawBtn" class="draw-button" type="button">
+                    <span>✦</span>
+                    LOSOVAT STUDENTA
+                    <span>✦</span>
+                </button>
+
+                <button id="removeWinnerBtn" class="remove-winner" type="button" disabled>
+                    VYŘADIT VYLOSOVANÉHO STUDENTA
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- VÝSLEDEK -->
+
+        <section class="winner-panel">
+
+            <div class="winner-heading">
+                <span class="red-line"></span>
+                <span>LAST REVEALED</span>
+                <span class="red-line"></span>
+            </div>
+
+            <div id="winnerName" class="winner-name">
+                ???
+            </div>
+
+            <p id="winnerSubtitle" class="winner-subtitle">
+                THE NIGHT MARKET IS WAITING.
+            </p>
+
+        </section>
+
+        <!-- SPRÁVA STUDENTŮ A HISTORIE -->
+
+        <section class="management">
+
+            <!-- STUDENTI -->
+
+            <div class="management-panel">
+
+                <div class="panel-title">
+                    <div>
+                        <p class="section-label">DATABASE</p>
+                        <h2>Seznam studentů</h2>
+                    </div>
+
+                    <span class="counter" id="studentCount">0</span>
+                </div>
+
+                <form id="studentForm" class="student-form">
+
+                    <input
+                        type="text"
+                        id="studentInput"
+                        placeholder="Jméno studenta..."
+                        maxlength="50"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit">+</button>
+
+                </form>
+
+                <div class="student-list-container">
+                    <ul id="studentList" class="student-list">
+                        <li class="empty-message">
+                            Zatím žádní studenti.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bulk-section">
+
+                    <label for="bulkInput">
+                        VLOŽIT CELÝ SEZNAM NAJEDNOU
+                    </label>
+
+                    <textarea
+                        id="bulkInput"
+                        rows="4"
+                        placeholder="Jan Novák&#10;Petr Svoboda&#10;..."
+                    ></textarea>
+
+                    <button id="bulkAddBtn" class="small-button" type="button">
+                        IMPORTOVAT SEZNAM
+                    </button>
+
+                </div>
+
+                <div class="panel-buttons">
+
+                    <button id="sampleBtn" class="small-button" type="button">
+                        UKÁZKOVÁ JMÉNA
+                    </button>
+
+                    <button id="clearStudentsBtn" class="small-button danger" type="button">
+                        SMAZAT VŠECHNY
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- HISTORIE -->
+
+            <div class="management-panel">
+
+                <div class="panel-title">
+                    <div>
+                        <p class="section-label">PREVIOUS REVEALS</p>
+                        <h2>Historie losování</h2>
+                    </div>
+
+                    <span class="counter">⌛</span>
+                </div>
+
+                <ol id="historyList" class="history-list">
+                    <li class="empty-message">
+                        Zatím nebyl nikdo vylosován.
+                    </li>
+                </ol>
+
+                <button id="resetHistoryBtn" class="small-button danger" type="button">
+                    VYMAZAT HISTORII
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- NASTAVENÍ -->
+
+        <section class="settings-panel">
+
+            <p class="section-label">CUSTOMIZATION</p>
+
+            <div class="settings-row">
+
+                <label for="animationSpeed">
+                    RYCHLOST ANIMACE
+                </label>
+
+                <select id="animationSpeed">
+                    <option value="1400">Pomalá</option>
+                    <option value="900" selected>Normální</option>
+                    <option value="500">Rychlá</option>
+                </select>
+
+                <label class="sound-label">
+                    <input type="checkbox" id="soundToggle">
+                    Zvukové efekty
+                </label>
+
+            </div>
+
+        </section>
+
+        <!-- RESET -->
+
+        <footer class="footer">
+
+            <p>
+                STUDENT NIGHT MARKET
+                <span>•</span>
+                SCHOOL EDITION
+            </p>
+
+            <button id="resetAllBtn" type="button">
+                RESETOVAT CELOU APLIKACI
+            </button>
+
+        </footer>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
